@@ -1,0 +1,11 @@
+{
+  "name": "haiz-microinteractions-lab-002",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "HAIZ · Microinteractions Lab 002 — 从抽象线稿走向真实校园",
+  "scripts": {
+    "verify": "node scripts/verify-lab002.mjs",
+    "serve": "python3 -m http.server 4175 --bind 127.0.0.1"
+  }
+}

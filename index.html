@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HAIZ · Microinteractions Lab 002 — 从抽象线稿走向真实校园</title>
+  <meta name="description" content="海南中学数字校园（HAIZ）微交互语言实验 002：Muse 连续物理动效、Hairline 等距线稿与真实 Blender 3D 校园、百年榄仁树、101 项交互实验书及《一卷 V4》年轮的连续显影融合。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231d1e21'/><text x='16' y='21' text-anchor='middle' font-family='monospace' font-size='13' fill='%23ffffff'>02</text></svg>">
+  <link rel="stylesheet" href="./src/styles/lab002.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.min.js",
+      "three/addons/": "./vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="lab-shell">
+    <!-- Left Hairline Semantic Icon Rail (Muse Continuous Physics) -->
+    <aside class="haiz-rail" id="haiz-rail" aria-label="HAIZ 主功能轨"></aside>
+
+    <!-- Interactive 1px Hairline Vertical Seam -->
+    <div class="seam-track" id="seam-track">
+      <div class="seam-hit" role="separator" aria-orientation="vertical" aria-label="点击或向右拖动折痕展开预展"></div>
+      <div class="seam-bead" aria-hidden="true"><span>◂</span><span>▸</span></div>
+      <div class="seam-hint" aria-hidden="true">
+        <strong>折痕实景预展</strong>
+        <small>点击或向右拖动即可拉出</small>
+      </div>
+    </div>
+
+    <!-- Main Operable Campus Workspace -->
+    <main class="lab-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="crumb-root">HAIZ · LAB 002</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-title" id="crumb-title">真实地图</span>
+          <span class="crumb-badge" id="crumb-badge">3D GLB × Hairline</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn-hairline" id="btn-seam-peek" title="展开左侧折痕实景预展">折痕预展</button>
+          <button class="btn-hairline" id="btn-cmd" title="全局命令仪 (⌘K 或 /)">
+            <span>检索</span>
+            <span class="kbd">⌘K</span>
+          </button>
+          <button class="btn-hairline" id="btn-motion" aria-pressed="false" title="切换减少动态偏好">动态: 完整</button>
+          <button class="btn-hairline" id="btn-theme" title="切换明暗主题 (T)">宣纸亮色</button>
+          <button class="btn-hairline" id="btn-desk" title="打开个人课桌与信号 (D)">
+            <span>课桌</span>
+            <span class="kbd" id="desk-count">0</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="workspace-scroll" id="workspace-host" aria-live="polite"></section>
+
+      <footer class="context-ribbon" id="context-ribbon" aria-label="上下文意图推荐"></footer>
+    </main>
+  </div>
+
+  <!-- Unified Desktop & Mobile Bottom Function Dock (Muse Hover + Mobile Single-Gesture Touch Scrub) -->
+  <nav class="bottom-dock" id="bottom-dock" aria-label="底部动态功能入口"></nav>
+
+  <!-- Floating Velocity-Aware Gliding Pill -->
+  <div class="rail-pill" id="rail-pill" role="tooltip"></div>
+
+  <!-- Unfolding Hairline + Real Thumbnail Peek Drawer -->
+  <aside class="seam-peek" id="seam-peek" aria-label="折痕实时预展抽屉"></aside>
+
+  <!-- Personal Desk & Signals Drawer -->
+  <aside class="desk-drawer" id="desk-drawer" aria-label="个人课桌与实时信号"></aside>
+
+  <!-- Command Palette (⌘K) with Dual Hairline × Real Photo Preview -->
+  <div class="cmd-backdrop" id="cmd-backdrop"></div>
+
+  <!-- Untouched @lucasmarkes/hairline kernel -->
+  <script src="./src/engine/kernel.js"></script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
