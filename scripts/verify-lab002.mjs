@@ -136,7 +136,10 @@ async function run() {
     await page.waitForTimeout(480);
     await page.screenshot({ path: resolve(outDir, "06-chronicle-aperture.png") });
     await page.click("[data-open-nianlun]");
-    await page.waitForTimeout(900);
+    await page.waitForFunction(() => {
+      const fr = document.querySelector("[data-nianlun-iframe]");
+      return Boolean(fr && !fr.closest("[hidden]") && fr.contentDocument?.title?.includes("一卷"));
+    }, { timeout: 15000 }).catch(() => {});
     const nianlunLoaded = await page.evaluate(() => {
       const fr = document.querySelector("[data-nianlun-iframe]");
       return fr && !fr.closest("[hidden]") && fr.contentDocument?.title?.includes("一卷");
@@ -148,7 +151,10 @@ async function run() {
     await page.keyboard.press("3");
     await page.waitForTimeout(450);
     await page.click('[data-surf="real"]');
-    await page.waitForTimeout(1100);
+    await page.waitForFunction(() => {
+      const fr = document.querySelector("[data-exp-iframe]");
+      return Boolean(fr && !fr.closest("[hidden]") && fr.contentDocument?.body?.innerText?.length > 100);
+    }, { timeout: 15000 }).catch(() => {});
     const expLoaded = await page.evaluate(() => {
       const fr = document.querySelector("[data-exp-iframe]");
       return fr && !fr.closest("[hidden]") && fr.contentDocument?.body?.innerText?.length > 100;
